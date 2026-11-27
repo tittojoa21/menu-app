@@ -1,0 +1,35 @@
+@if (product) {
+  <a [routerLink]="['/restaurants', product.userId]">Volver a la carta</a>
+  <article
+    class="card product-detail"
+    [class.featured]="product.featured"
+    [class.happy-hour]="product.hasHappyHour">
+    @if (product.imageUrl) {
+      <img [src]="product.imageUrl" [alt]="product.name">
+    }
+    <div>
+      <p class="muted">{{ product.categoryName }}</p>
+      <h1>{{ product.name }}</h1>
+      <div class="badges">
+        @if (product.featured) {
+          <span class="badge badge-featured">Destacado</span>
+        }
+        @if (product.discount > 0) {
+          <span class="badge badge-discount">-{{ product.discount }}%</span>
+        }
+        @if (product.hasHappyHour) {
+          <span class="badge badge-happy">Happy Hour</span>
+        }
+      </div>
+      <p>{{ product.description }}</p>
+      <p class="price big">
+        @if (product.discount > 0) {
+          <span class="old-price">$ {{ product.price }}</span>
+        }
+        $ {{ product.finalPrice }}
+      </p>
+    </div>
+  </article>
+} @else {
+  <p class="muted">Cargando...</p>
+}

@@ -1,0 +1,26 @@
+<div class="card form-card">
+  <h1>Mi cuenta</h1>
+  <p class="muted">{{ email }}</p>
+  <form #accountForm="ngForm" (ngSubmit)="save()">
+    <label for="restaurantName">Nombre del restaurante</label>
+    <input id="restaurantName" name="restaurantName" [(ngModel)]="data.restaurantName" required>
+
+    <label for="firstName">Nombre</label>
+    <input id="firstName" name="firstName" [(ngModel)]="data.firstName" required>
+
+    <label for="lastName">Apellido</label>
+    <input id="lastName" name="lastName" [(ngModel)]="data.lastName" required>
+
+    <label for="address">Dirección</label>
+    <input id="address" name="address" [(ngModel)]="data.address" required>
+
+    <label for="phoneNumber">Teléfono</label>
+    <input id="phoneNumber" name="phoneNumber" [(ngModel)]="data.phoneNumber" required>
+
+    <label for="imageUrl">URL de imagen</label>
+    <input id="imageUrl" name="imageUrl" [(ngModel)]="data.imageUrl">
+
+    <button type="submit" [disabled]="accountForm.invalid">Guardar cambios</button>
+  </form>
+  <button type="button" class="btn-danger" (click)="deleteAccount()">Borrar mi cuenta</button>
+</div>

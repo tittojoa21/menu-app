@@ -1,0 +1,18 @@
+<h1>Restaurantes</h1>
+@if (loading) {
+  <p class="muted">Cargando...</p>
+} @else {
+  <div class="grid">
+    @for (restaurant of restaurants; track restaurant.id) {
+      <a class="card" [routerLink]="['/restaurants', restaurant.id]">
+        @if (restaurant.imageUrl) {
+          <img [src]="restaurant.imageUrl" [alt]="restaurant.restaurantName">
+        }
+        <h3>{{ restaurant.restaurantName }}</h3>
+        <p class="muted">{{ restaurant.address }}</p>
+      </a>
+    } @empty {
+      <p class="muted">Todavía no hay restaurantes.</p>
+    }
+  </div>
+}

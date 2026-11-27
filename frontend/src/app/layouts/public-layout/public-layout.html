@@ -1,0 +1,14 @@
+<header class="topbar">
+  <a routerLink="/" class="brand">MenuApp</a>
+  <nav>
+    @if (authService.isLoggedIn()) {
+      <a class="button" routerLink="/admin">Mi panel</a>
+    } @else {
+      <a routerLink="/admin/register">Registrar restaurante</a>
+      <a class="button" routerLink="/admin/login">Ingresar</a>
+    }
+  </nav>
+</header>
+<main class="container">
+  <router-outlet />
+</main>

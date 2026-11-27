@@ -1,0 +1,38 @@
+<div class="card form-card">
+  @if (idProduct()) {
+    <h1>Editar producto</h1>
+  } @else {
+    <h1>Nuevo producto</h1>
+  }
+
+  <form #productForm="ngForm" (ngSubmit)="save()">
+    <label for="name">Nombre</label>
+    <input id="name" name="name" [(ngModel)]="product.name" required>
+
+    <label for="description">Descripción</label>
+    <textarea id="description" name="description" [(ngModel)]="product.description"></textarea>
+
+    <label for="price">Precio</label>
+    <input id="price" name="price" type="number" min="0" [(ngModel)]="product.price" required>
+
+    <label for="categoryId">Categoría</label>
+    <select id="categoryId" name="categoryId" [(ngModel)]="product.categoryId" required>
+      @for (category of categories; track category.id) {
+        <option [ngValue]="category.id">{{ category.name }}</option>
+      }
+    </select>
+
+    <label for="imageUrl">URL de imagen</label>
+    <input id="imageUrl" name="imageUrl" [(ngModel)]="product.imageUrl">
+
+    <label class="checkbox">
+      <input name="featured" type="checkbox" [(ngModel)]="product.featured">
+      Producto destacado
+    </label>
+
+    @if (error) {
+      <p class="error">No se pudo guardar. Revisá que hayas elegido una categoría.</p>
+    }
+    <button type="submit" [disabled]="productForm.invalid">Guardar</button>
+  </form>
+</div>

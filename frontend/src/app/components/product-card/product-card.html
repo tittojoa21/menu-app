@@ -1,0 +1,28 @@
+<a
+  class="card product-card"
+  [routerLink]="['/products', product().id]"
+  [class.featured]="product().featured"
+  [class.happy-hour]="product().hasHappyHour">
+  @if (product().imageUrl) {
+    <img [src]="product().imageUrl" [alt]="product().name">
+  }
+  <div class="badges">
+    @if (product().featured) {
+      <span class="badge badge-featured">Destacado</span>
+    }
+    @if (product().discount > 0) {
+      <span class="badge badge-discount">-{{ product().discount }}%</span>
+    }
+    @if (product().hasHappyHour) {
+      <span class="badge badge-happy">Happy Hour</span>
+    }
+  </div>
+  <h3>{{ product().name }}</h3>
+  <p class="muted">{{ product().description }}</p>
+  <p class="price">
+    @if (product().discount > 0) {
+      <span class="old-price">$ {{ product().price }}</span>
+    }
+    $ {{ product().finalPrice }}
+  </p>
+</a>

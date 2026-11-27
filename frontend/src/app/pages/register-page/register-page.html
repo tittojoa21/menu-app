@@ -1,0 +1,34 @@
+<div class="card form-card">
+  <h1>Registrar restaurante</h1>
+  <form #registerForm="ngForm" (ngSubmit)="register()">
+    <label for="restaurantName">Nombre del restaurante</label>
+    <input id="restaurantName" name="restaurantName" [(ngModel)]="data.restaurantName" required>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" [(ngModel)]="data.email" required email>
+
+    <label for="password">Contraseña (mínimo 4 caracteres)</label>
+    <input id="password" name="password" type="password" [(ngModel)]="data.password" required minlength="4">
+
+    <label for="firstName">Nombre</label>
+    <input id="firstName" name="firstName" [(ngModel)]="data.firstName" required>
+
+    <label for="lastName">Apellido</label>
+    <input id="lastName" name="lastName" [(ngModel)]="data.lastName" required>
+
+    <label for="address">Dirección</label>
+    <input id="address" name="address" [(ngModel)]="data.address" required>
+
+    <label for="phoneNumber">Teléfono</label>
+    <input id="phoneNumber" name="phoneNumber" [(ngModel)]="data.phoneNumber" required>
+
+    <label for="imageUrl">URL de imagen (opcional)</label>
+    <input id="imageUrl" name="imageUrl" [(ngModel)]="data.imageUrl">
+
+    @if (errorRegister) {
+      <p class="error">No se pudo registrar. Puede que el email ya exista.</p>
+    }
+    <button type="submit" [disabled]="registerForm.invalid || loading">Registrarme</button>
+  </form>
+  <p>¿Ya tenés cuenta? <a routerLink="/admin/login">Ingresá</a></p>
+</div>

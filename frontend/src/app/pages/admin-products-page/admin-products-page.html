@@ -1,0 +1,36 @@
+<div class="page-title">
+  <h1>Mis productos</h1>
+  <a class="button" routerLink="/admin/products/new">Nuevo producto</a>
+</div>
+
+<div class="card inline-form">
+  <label for="percentage">Aumentar todos los precios (%)</label>
+  <input id="percentage" type="number" min="1" [(ngModel)]="percentage">
+  <button type="button" (click)="increasePrices()">Aplicar aumento</button>
+</div>
+
+<div class="admin-list">
+  @for (product of products; track product.id) {
+    <div class="card admin-item" [class.featured]="product.featured">
+      <div>
+        <h3>{{ product.name }}</h3>
+        <p class="muted">{{ product.categoryName }} - $ {{ product.price }} (final $ {{ product.finalPrice }})</p>
+      </div>
+      <div class="admin-actions">
+        <label>
+          Descuento %
+          <input type="number" min="0" max="100" [(ngModel)]="product.discount">
+        </label>
+        <button type="button" (click)="saveDiscount(product)">Guardar descuento</button>
+        <label class="checkbox">
+          <input type="checkbox" [checked]="product.hasHappyHour" (change)="toggleHappyHour(product)">
+          Happy Hour
+        </label>
+        <a class="button" [routerLink]="['/admin/products', product.id, 'edit']">Editar</a>
+        <button type="button" class="btn-danger" (click)="deleteProduct(product)">Borrar</button>
+      </div>
+    </div>
+  } @empty {
+    <p class="muted">Todavía no cargaste productos. Primero creá una categoría.</p>
+  }
+</div>

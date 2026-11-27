@@ -1,0 +1,40 @@
+@if (restaurant) {
+  <section class="restaurant-header">
+    <h1>{{ restaurant.restaurantName }}</h1>
+    <p class="muted">{{ restaurant.address }} - Tel: {{ restaurant.phoneNumber }}</p>
+  </section>
+
+  <div class="chips">
+    <button type="button" [class.active]="selectedCategory === null" (click)="selectCategory(null)">Todo</button>
+    @for (category of categories; track category.id) {
+      <button
+        type="button"
+        [class.active]="selectedCategory?.id === category.id"
+        (click)="selectCategory(category)">
+        {{ category.name }}
+      </button>
+    }
+  </div>
+
+  @if (selectedCategory) {
+    <div class="category-info card">
+      @if (selectedCategory.imageUrl) {
+        <img [src]="selectedCategory.imageUrl" [alt]="selectedCategory.name">
+      }
+      <div>
+        <h2>{{ selectedCategory.name }}</h2>
+        <p class="muted">{{ selectedCategory.description }}</p>
+      </div>
+    </div>
+  }
+
+  <div class="grid">
+    @for (product of products; track product.id) {
+      <app-product-card [product]="product" />
+    } @empty {
+      <p class="muted">No hay productos en esta categoría.</p>
+    }
+  </div>
+} @else {
+  <p class="muted">Cargando...</p>
+}

@@ -1,0 +1,48 @@
+<h1>Mis categorías</h1>
+
+<div class="card form-card">
+  @if (editingId) {
+    <h2>Editar categoría</h2>
+  } @else {
+    <h2>Nueva categoría</h2>
+  }
+  <form #categoryForm="ngForm" (ngSubmit)="save()">
+    <label for="name">Nombre</label>
+    <input id="name" name="name" [(ngModel)]="category.name" required>
+
+    <label for="description">Descripción</label>
+    <textarea id="description" name="description" [(ngModel)]="category.description"></textarea>
+
+    <label for="imageUrl">URL de imagen</label>
+    <input id="imageUrl" name="imageUrl" [(ngModel)]="category.imageUrl">
+
+    <div class="row">
+      <button type="submit" [disabled]="categoryForm.invalid">Guardar</button>
+      @if (editingId) {
+        <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="admin-list">
+  @for (item of categories; track item.id) {
+    <div class="card admin-item">
+      <div class="row">
+        @if (item.imageUrl) {
+          <img class="thumb" [src]="item.imageUrl" [alt]="item.name">
+        }
+        <div>
+          <h3>{{ item.name }}</h3>
+          <p class="muted">{{ item.description }}</p>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button type="button" (click)="edit(item)">Editar</button>
+        <button type="button" class="btn-danger" (click)="deleteCategory(item)">Borrar</button>
+      </div>
+    </div>
+  } @empty {
+    <p class="muted">Todavía no hay categorías.</p>
+  }
+</div>

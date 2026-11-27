@@ -1,0 +1,13 @@
+<header class="topbar">
+  <a routerLink="/admin" class="brand">Panel</a>
+  <nav>
+    <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Productos</a>
+    <a routerLink="/admin/categories" routerLinkActive="active">Categorías</a>
+    <a routerLink="/admin/account" routerLinkActive="active">Mi cuenta</a>
+    <a routerLink="/">Ver sitio</a>
+    <button type="button" class="btn-danger" (click)="logout()">Salir</button>
+  </nav>
+</header>
+<main class="container">
+  <router-outlet />
+</main>
